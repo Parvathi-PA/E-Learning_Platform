@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Quiz Details{% endblock %}
+{% block content %}
+
+<h3 id="quizTitle"></h3>
+<div id="questionContainer"></div>
+
+<script>
+const token = localStorage.getItem("access");
+if (!token) window.location.href = "/login.html";
+
+const urlParams = new URLSearchParams(window.location.search);
+const courseId = urlParams.get("course_id");
+
+fetch(`/api/quizzes/?course_id=${courseId}`, {
+  headers: { "Authorization": "Bearer " + token }
+})
+.then(res => res.json())
+.then(data => {
+  if (data.length === 0) {
+    document.body.innerHTML = "<p>No quizzes for this course.</p>";
+    return;
+  }
+
+  const quiz = data[0];
+  document.getElementById("quizTitle").innerText = quiz.title;
+
+  const container = document.getElementById("questionContainer");
+  quiz.questions.forEach(q => {
+    container.innerHTML += `
+      <div class="card p-3 mb-2">
+        <p><b>${q.text}</b></p>
+        <ul>
+          <li>A) ${q.option_a}</li>
+          <li>B) ${q.option_b}</li>
+          <li>C) ${q.option_c}</li>
+          <li>D) ${q.option_d}</li>
+        </ul>
+      </div>`;
+  });
+});
+</script>
+
+{% endblock %}

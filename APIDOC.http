@@ -1,0 +1,107 @@
+# api for creating s course
+
+
+
+###
+
+
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+    "username":"instructor1",
+    "password":"instructor@123"
+}
+
+###
+
+POST http://127.0.0.1:8000/api/courses/courses/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyNTg5NTA4LCJpYXQiOjE3NjI1ODc3MDgsImp0aSI6Ijc4MTc3ZmY5NmNiYzQwZmU5YmU2NmIxOTIzZmY3NmI2IiwidXNlcl9pZCI6IjEifQ.Qhykm3PG38CWb6pP6PYAUJZX2BUjzTPCiwBF5zFCTmw
+
+{
+    
+    "title":"Introduction to Biology",
+    "description":"Learn the fundamentals of biology"
+}
+
+###
+GET http://127.0.0.1:8000/api/courses/courses/
+
+###
+POST http://127.0.0.1:8000/api/courses/lessons/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyNTg5NTA4LCJpYXQiOjE3NjI1ODc3MDgsImp0aSI6Ijc4MTc3ZmY5NmNiYzQwZmU5YmU2NmIxOTIzZmY3NmI2IiwidXNlcl9pZCI6IjEifQ.Qhykm3PG38CWb6pP6PYAUJZX2BUjzTPCiwBF5zFCTmw
+
+{
+    "course":1,
+    "title":"plant cell",
+    "content":"Every plant has cells",
+    "video_url":"https://example.com/video1"
+}
+
+
+
+###
+# ************8api calls  for quizzes*************
+
+POST http://127.0.0.1:8000/api/quizzes/quizzes/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyNjAyNjMxLCJpYXQiOjE3NjI1OTkwMzEsImp0aSI6IjY2YWJjZmU3YjNhNjRkZjFiMTE5MmE1YzA2Mzk2Mjk1IiwidXNlcl9pZCI6IjEifQ.gU7Sdt8vpmViM8lOwjpduu0ynWH0SEAnKAVbTYPJ7cw
+
+{
+    "course":1,
+    "title":"Biology - plant cell quizz",
+    "description":"Basic understand of plant"
+}
+
+
+
+###
+# api for add a question
+
+POST http://127.0.0.1:8000/api/quizzes/questions/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyNjY1MDc4LCJpYXQiOjE3NjI2NjE0NzgsImp0aSI6IjZiZjc3Mzk2YmM3ODQ2ZmNiY2NjYWZlYWExYmFmMjJiIiwidXNlcl9pZCI6IjEifQ.PM5UXxvhRwFyAs9Yq4cxPND9Wqah9GIO3qSxa7CV6lw
+
+{
+  "quiz": 4,
+  "text": "What is the powerhouse of the cell?",
+  "option_a": "Nucleus",
+  "option_b": "Ribosome",
+  "option_c": "Mitochondria",
+  "option_d": "Golgi body",
+  "correct_answer": "C"
+}
+
+###
+# attempt quiz
+POST http://127.0.0.1:8000/api/quizzes/attempts/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyNjY1MDc4LCJpYXQiOjE3NjI2NjE0NzgsImp0aSI6IjZiZjc3Mzk2YmM3ODQ2ZmNiY2NjYWZlYWExYmFmMjJiIiwidXNlcl9pZCI6IjEifQ.PM5UXxvhRwFyAs9Yq4cxPND9Wqah9GIO3qSxa7CV6lw
+
+{
+    "quiz": 4,
+    "answers": {
+        "1": "C"
+    }
+}
+
+
+###
+GET http://127.0.0.1:8000/api/quizzes/quizzes/
+
+###
+GET http://127.0.0.1:8000/api/progress/analytics/performance/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyNjcyNzM2LCJpYXQiOjE3NjI2NjkxMzYsImp0aSI6IjZlZWJiODBjYTUxYzRmZGJhYzkyZmUzZDZhNjA1NWI2IiwidXNlcl9pZCI6IjEifQ.uNrOJflCqNmPHdroNM_jTkiat8kL9cQIhfT8Kistd7s
+
+
+
+###
+POST http://127.0.0.1:8000/api/courses/progress/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyNjcyNzM2LCJpYXQiOjE3NjI2NjkxMzYsImp0aSI6IjZlZWJiODBjYTUxYzRmZGJhYzkyZmUzZDZhNjA1NWI2IiwidXNlcl9pZCI6IjEifQ.uNrOJflCqNmPHdroNM_jTkiat8kL9cQIhfT8Kistd7s
+
+{
+    "lesson": 1
+}
